@@ -6,16 +6,13 @@ class CargoManager:
     def __init__(self):
         self.cargo_manifest = {} #Dictionary/Hash Table
 
-    def add_cargo(self, cargo: CargoSupply):
-        #TODO: Hash Table Add Method needs args and add code.
+    def add_cargo(self, cargo: CargoSupply): # Adds Cargo Object to Dictionary/Hash Table
         self.cargo_manifest[cargo.serial_num] = cargo
 
-    def get_cargo(self, serial_num):
-        #TODO: Hash Table get Method needs args and accessor code.
+    def get_cargo(self, serial_num): # Shows Cargo based on Serial Number
         return self.cargo_manifest.get(serial_num)
 
-    def remove_cargo(self, serial_num):
-        #TODO: Hash Table Add Method needs args and remove code.
+    def remove_cargo(self, serial_num): # Removes Cargo Object based on Serial Number
         if serial_num in self.cargo_manifest:
             del self.cargo_manifest[serial_num]
             return True

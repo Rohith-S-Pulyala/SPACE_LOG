@@ -8,7 +8,7 @@ class CargoSupply:
         self.weight = weight
         self.expiration_date = expiration_date
 
-    def __str__(self):
+    def __str__(self): # String Function to display Cargo Details
         return (
             f"Serial #: {self.serial_num} \n"
             f"Category: {self.category} \n" 
@@ -16,7 +16,11 @@ class CargoSupply:
             f"Expiration Date: {self.expiration_date}"
         )
 
-    def gen_serial_num(self, prefix="SE"):
+    def repr(self):
+        pass
+
+    @staticmethod
+    def gen_serial_num(self, prefix="SE"): #Serial Number Generator
         alphabet = string.ascii_uppercase + string.digits
 
         block1 ="".join(secrets.choice(alphabet) for _ in range(4))

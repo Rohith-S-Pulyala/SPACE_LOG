@@ -18,11 +18,11 @@ from cargo_supply import CargoSupply
 from maintenance_log import MaintenanceLog, priority_sorting
 from maintenance_log_stack import MaintenanceLogStack
 
-food_cargo1 = CargoSupply("Food", "320 lbs", "11/26/2026")
+food_cargo1 = CargoSupply("Food", 45.0, "11/26/2026") # Cargo Object Created
 
 food_cargo1_info = str(food_cargo1)
 
-print(food_cargo1_info)
+print(food_cargo1_info) # Prints information for cargo with information
 
 logs = [
     MaintenanceLog("Service Module", 2, "Surface disinfection and moisture control required in Sleep Quarters."),
@@ -37,7 +37,7 @@ print("Before Sorting: ")
 for l in logs:
     print(l)
 
-priority_sorting(logs)
+priority_sorting(logs) # Insertion Sorting by priority
 
 print()
 
