@@ -1,3 +1,5 @@
+"""CARGO SUPPLY CLASS"""
+
 import secrets
 import string
 

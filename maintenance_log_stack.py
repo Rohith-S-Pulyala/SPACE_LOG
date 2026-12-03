@@ -1,3 +1,5 @@
+"""STACK CLASS"""
+
 from maintenance_log import MaintenanceLog
 
 class MaintenanceLogStack:

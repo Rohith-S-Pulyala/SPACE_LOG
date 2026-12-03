@@ -1,3 +1,5 @@
+"""MAINTENANCE LOG CLASS"""
+
 class MaintenanceLog:
     def __init__(self, component_name, priority_level, description):
         self.component_name = component_name
