@@ -5,29 +5,24 @@ import string
 
 class CargoSupply:
     def __init__(self, category, weight, expiration_date, prefix="SE"):
-        self.serial_num = self.gen_serial_num(prefix)
+        self.serial_num = gen_serial_num(prefix)
         self.category = category
         self.weight = weight
         self.expiration_date = expiration_date
 
     def __str__(self): # String Function to display Cargo Details
         return (
-            f"Serial #: {self.serial_num} \n"
-            f"Category: {self.category} \n" 
-            f"Weight: {self.weight} \n" 
-            f"Expiration Date: {self.expiration_date}"
+            f"[Serial #: {self.serial_num}] [Category: {self.category}] "
+            f"[Weight: {self.weight}] [Expiration Date: {self.expiration_date}]"
         )
 
-    def repr(self):
-        pass
+@staticmethod
+def gen_serial_num(prefix="SE"): #Serial Number Generator
+    jumble = string.ascii_uppercase + string.digits
 
-    @staticmethod
-    def gen_serial_num(self, prefix="SE"): #Serial Number Generator
-        alphabet = string.ascii_uppercase + string.digits
+    block1 ="".join(secrets.choice(jumble) for _ in range(4))
+    block2 ="".join(secrets.choice(jumble) for _ in range(4))
 
-        block1 ="".join(secrets.choice(alphabet) for _ in range(4))
-        block2 ="".join(secrets.choice(alphabet) for _ in range(4))
-
-        return f"{prefix}-{block1}-{block2}"
+    return f"{prefix}-{block1}-{block2}"
 
     

@@ -14,9 +14,10 @@ class MaintenanceLog:
     def __repr__(self):
         return f"MaintenanceLog(component_name='{self.component_name}', priority_level={self.priority_level}, description='{self.description}')"
 
+    def __str__(self):
+        return f"[P{self.priority_level}] {self.component_name}: {self.description}"
 
-
-def priority_sorting(array):
+def priority_sorting(array): # Insertion Sort used to sort by priority.
     for i in range(1, len(array)):
         key = array[i]
         j = i - 1

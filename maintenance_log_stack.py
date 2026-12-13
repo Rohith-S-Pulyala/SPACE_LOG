@@ -24,3 +24,6 @@ class MaintenanceLogStack:
 
     def size(self):
         return len(self.maintenance_logs)
+
+    def to_list(self):
+        return list(self.maintenance_logs)
