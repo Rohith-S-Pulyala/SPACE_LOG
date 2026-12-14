@@ -95,6 +95,8 @@ class SpaceLogApp(tk.Tk):
                     tk.END, f"[{module_name}] [Power: {module.power_level}] [O2: {module.oxygen_status}{o2_alert}]"
                 )
             name_var.set("")
+            power_var.set("100%")
+            oxygen_var.set("Nominal")
         save_btn = ttk.Button(form_frame, text="Save Module", command=on_save_module)
         save_btn.grid(row=8, column=0, sticky="w", pady=(4, 0))
 
@@ -133,7 +135,7 @@ class SpaceLogApp(tk.Tk):
         lookup_frame = ttk.LabelFrame(cargo_supply_frame, text="Lookup/Remove by Serial Number", padding=10)
         lookup_frame.pack(fill="x", pady=(0, 10))
 
-        ttk.Label(lookup_frame, text="Serial Code:").pack(side="left", padx=(0, 6))
+        ttk.Label(lookup_frame, text="Serial Number:").pack(side="left", padx=(0, 6))
         self.serial_var = ttk.Entry(lookup_frame, width=16)
         self.serial_var.pack(side="left", padx=(0, 8))
 
@@ -179,6 +181,8 @@ class SpaceLogApp(tk.Tk):
 
         self.category_var.set("")
         self.weight_var.delete(0, tk.END)
+        self.expiration_var.delete(0, tk.END)
+        self.expiration_var.insert(0, "2027-12-11")
         self.serial_var.delete(0, tk.END)
         self.serial_var.insert(0, cargo_item.serial_num)
 
@@ -319,7 +323,7 @@ class SpaceLogApp(tk.Tk):
 
         top_item = self.stack.peek()
         self.refresh_stack_view(highlight_top=True)
-        messagebox.showinfo("Empty Stack", f"Top item:\n{top_item}")
+        messagebox.showinfo("Peek", f"Top item:\n{top_item}")
 
     def refresh_stack_view(self, highlight_top=False):
         self.stack_listbox.delete(0, tk.END)
